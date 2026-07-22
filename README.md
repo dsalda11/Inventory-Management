@@ -1,45 +1,94 @@
-# Build a Fullstack Inventory Management Dashboard
+# Inventory Management Dashboard
 
-[![Tutorial Video](https://img.youtube.com/vi/ddKQ8sZo_v8/0.jpg)](https://www.youtube.com/watch?v=ddKQ8sZo_v8)
+A full-stack inventory management application with a modern dashboard, product and expense tracking, and rich analytics. Built with Next.js 15 and React 19 on the frontend, and a Node/Express + Prisma + PostgreSQL API on the backend.
 
-Link to related video: https://www.youtube.com/watch?v=ddKQ8sZo_v8
+## Features
 
-## Tutorial
-
-This repository contains the code corresponding to an in-depth tutorial available on my YouTube channel. It is highly suggested to watch the [tutorial video](https://www.youtube.com/watch?v=ddKQ8sZo_v8) as it includes detailed instructions on how to set up everything, including deploying AWS. This tutorial is designed for both beginners and experts.
-
-Join our [Discord community](https://discord.com/channels/1070200085440376872/1267499814678171698) for discussions about this specific app.
+- **Dashboard** with sales, purchase, and expense summaries plus popular-product widgets and charts
+- **Inventory** view backed by MUI's DataGrid
+- **Products** — searchable list with a create-product modal and star ratings
+- **Expenses** — breakdown by category with an interactive pie chart
+- **Users** — searchable user directory
+- **Settings** — user preferences panel
+- **Dark mode**, collapsible sidebar, and persisted UI state via Redux Persist
 
 ## Tech Stack
 
-- **Next JS**
-- **Tailwind**
-- **Redux Toolkit**
-- **Redux Toolkit Query**
-- **Material UI Data Grid**
-- **Node.js**
-- **Prisma**
-- **AWS EC2**
-- **AWS RDS**
-- **AWS API Gateway**
-- **AWS Amplify**
-- **AWS S3**
+**Frontend (`/client`)**
+- Next.js 15 (App Router) · React 19 · TypeScript
+- Redux Toolkit + RTK Query · React Redux · Redux Persist
+- Tailwind CSS · MUI (Material UI 6) · MUI X Data Grid
+- Recharts · Lucide Icons
 
-## Resources and Links
+**Backend (`/server`)**
+- Node.js · Express · TypeScript
+- Prisma ORM · PostgreSQL
+- Helmet · CORS · Morgan
 
-### Image Files
 
-- [Server assets to download](https://github.com/ed-roh/inventory-management/tree/master/server/assets)
+## Getting Started
 
-### Configuration and Code
+### 1. Backend
 
-- [tailwind.config.ts](https://github.com/ed-roh/inventory-management/blob/master/client/tailwind.config.ts) (to copy)
-- [Redux store file](https://github.com/ed-roh/inventory-management/blob/master/client/src/app/redux.tsx) (to copy)
-- [Seed files for database](https://github.com/ed-roh/inventory-management/blob/master/server/prisma/seed.ts) (to copy)
-- [Seed data files](https://github.com/ed-roh/inventory-management/tree/master/server/prisma/seedData) (to download)
+```bash
+npm install
+```
 
-### Additional Resources
+Create a `.env` file in `/server`:
 
-- [Data model diagram](https://drawsql.app/teams/team-3023/diagrams/56-inventorymanagement)
-- [Prisma schema file](https://github.com/ed-roh/inventory-management/blob/master/server/prisma/schema.prisma)
-- [AWS commands](https://github.com/ed-roh/inventory-management/blob/master/server/aws-ec2-instructions.md)
+```env
+DATABASE_URL="postgresql://user:password@host:5432/inventory"
+PORT=8000
+```
+
+Run migrations and seed the database:
+
+```bash
+npx prisma migrate dev
+npm run seed
+```
+
+Start the API:
+
+```bash
+npm run dev
+```
+
+The API runs on `http://localhost:8000`.
+
+### 2. Frontend
+
+```bash
+cd client
+npm install
+```
+
+Create a `.env.local` file in `/client`:
+
+```env
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+```
+
+Start the dev server:
+
+```bash
+npm run dev
+```
+
+## Scripts
+
+**Client**
+| Command | Description |
+|---|---|
+| `npm run dev` | Start Next.js dev server |
+| `npm run build` | Production build |
+| `npm run start` | Serve production build |
+| `npm run lint` | Run ESLint |
+
+**Server**
+| Command | Description |
+|---|---|
+| `npm run dev` | Start API with hot reload |
+| `npm run build` | Compile TypeScript to `dist/` |
+| `npm run start` | Build and run compiled server |
+| `npm run seed` | Seed the database from `prisma/seedData` |
